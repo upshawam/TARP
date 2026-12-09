@@ -1,14 +1,14 @@
 {
   "status": "success",
-  "checked_at": "2026-12-05T11:19:15+00:00",
-  "changed": false,
+  "checked_at": "2026-12-09T11:22:29+00:00",
+  "changed": true,
   "source_url": "https://www.tn.gov/twra/fishing/tennessee-angler-recognition-program/_jcr_content/contentFullWidth/tn_complex_datatable.exceldriven.json",
   "previous_count": 9826,
-  "current_count": 9826,
-  "added_count": 0,
-  "removed_count": 0,
+  "current_count": 10352,
+  "added_count": 6588,
+  "removed_count": 6062,
   "changed_count": 0,
-  "snapshot_path": null,
+  "snapshot_path": "data-monitor/snapshots/tarp-20261209-112230.csv",
   "diff_report_path": "data-monitor/latest-diff.md",
   "error": null
 }

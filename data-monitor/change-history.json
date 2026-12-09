@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "timestamp": "2026-12-09T11:22:29+00:00",
+    "previous_count": 9826,
+    "current_count": 10352,
+    "added": 6588,
+    "removed": 6062,
+    "changed": 0,
+    "snapshot_path": "data-monitor/snapshots/tarp-20261209-112230.csv",
+    "added_species_preview": [
+      "SMALLMOUTH BASS",
+      "SAUGER",
+      "CHEROKEE BASS",
+      "LARGEMOUTH BASS",
+      "WHITE CRAPPIE",
+      "SMALLMOUTH BASS",
+      "LARGEMOUTH BASS",
+      "LARGEMOUTH BASS",
+      "STRIPED BASS",
+      "SMALLMOUTH BASS"
+    ]
+  }
+]
