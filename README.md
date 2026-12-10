@@ -74,7 +74,7 @@ https://www.tn.gov/twra/fishing/tennessee-angler-recognition-program/_jcr_conten
 
 Workflow: [.github/workflows/data-monitor.yml](.github/workflows/data-monitor.yml)
 
-- Daily run on cron.
+- Monthly run on cron (1st of each month).
 - Manual run via `workflow_dispatch`.
 - On changes:
 	- posts a comment to a rolling change issue

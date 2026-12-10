@@ -2,7 +2,7 @@ name: TARP Data Monitor
 
 on:
   schedule:
-    - cron: "17 11 * * *"
+    - cron: "17 11 1 * *"
   workflow_dispatch:
 
 jobs:
@@ -121,6 +121,8 @@ jobs:
             let diffText = fs.existsSync(diffPath)
               ? fs.readFileSync(diffPath, 'utf8')
               : 'No diff file was produced.';
+
+            diffText = `@${owner} — TWRA TARP data update detected.\n\n${diffText}`;
 
             const maxLen = 63000;
             if (diffText.length > maxLen) {
