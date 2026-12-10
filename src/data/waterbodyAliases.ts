@@ -53,6 +53,7 @@ export const waterbodyAliases: Record<string, string> = {
   "ft. loudoun": "Fort Loudoun Lake",
   "fort loudoun": "Fort Loudoun Lake",
   "fort loudoun lake": "Fort Loudoun Lake",
+  "fort loudoun reservoir": "Fort Loudoun Lake",
   "ft loudoun lake": "Fort Loudoun Lake",
   "ft loudoun res": "Fort Loudoun Lake",
   "ft. loudoun res": "Fort Loudoun Lake",
@@ -60,6 +61,7 @@ export const waterbodyAliases: Record<string, string> = {
   "ft loudon res": "Fort Loudoun Lake",
   "ft. loudon res": "Fort Loudoun Lake",
   "fort loudon res": "Fort Loudoun Lake",
+  "fort loudon reservoir": "Fort Loudoun Lake",
   "ft. loudon rs": "Fort Loudoun Lake",
   "ft. loundon res": "Fort Loudoun Lake",
   "ft. loudoun dam": "Fort Loudoun Lake",
@@ -141,6 +143,7 @@ export const waterbodyAliases: Record<string, string> = {
   // Chilhowee
   "chilhowee lake": "Chilhowee Lake",
   "chilhowee res": "Chilhowee Lake",
+  "chilhowee reservoir": "Chilhowee Lake",
   "chlhowee res": "Chilhowee Lake",
 
   // Center Hill typo
@@ -200,6 +203,7 @@ export const waterbodyAliases: Record<string, string> = {
   // Williamsport variants
   "williamsport": "Williamsport Lake",
   "williamsport lake": "Williamsport Lake",
+  "williamsport lakes": "Williamsport Lake",
   "williamsport-bluecat lake": "Williamsport Bluecat Lake",
   "williamsport (bluecat lake)": "Williamsport Bluecat Lake",
   "williamsport (bluecat) lake": "Williamsport Bluecat Lake",
@@ -244,6 +248,7 @@ export const waterbodyAliases: Record<string, string> = {
 
   // Fall Creek Falls typo
   "fall creek fallslake": "Fall Creek Falls Lake",
+  "falls creek falls": "Fall Creek Falls Lake",
 
   // Ft. Patrick Henry typos/variants
   "ft. patrick henry": "Fort Patrick Henry Lake",
@@ -252,6 +257,11 @@ export const waterbodyAliases: Record<string, string> = {
   "ft. patrick henry res": "Fort Patrick Henry Lake",
   "ft. patrick henry reservoir": "Fort Patrick Henry Lake",
   "ft patrick henry res": "Fort Patrick Henry Lake",
+  "fort patrick henry": "Fort Patrick Henry Lake",
+  "fort patrick henry lake": "Fort Patrick Henry Lake",
+  "fort patrick henry res": "Fort Patrick Henry Lake",
+  "fort patrick henry reservoir": "Fort Patrick Henry Lake",
+  "fort patrick henery reservoir": "Fort Patrick Henry Lake",
   "patrick henry lake": "Fort Patrick Henry Lake",
   "patrick henry res": "Fort Patrick Henry Lake",
   "ft. patrck henry lake": "Fort Patrick Henry Lake",

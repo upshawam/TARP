@@ -68,7 +68,7 @@ https://www.tn.gov/twra/fishing/tennessee-angler-recognition-program/_jcr_conten
 	 - changed rows (row-level field diffs)
 5. Ignores row ordering differences.
 6. Updates monitor artifacts and status page every run.
-7. On detected changes, updates master CSV and writes a dated snapshot.
+7. On detected changes, updates master CSV, syncs `public/data/tarp.csv`, and writes a dated snapshot.
 
 ### Scheduled automation
 
@@ -78,8 +78,9 @@ Workflow: [.github/workflows/data-monitor.yml](.github/workflows/data-monitor.ym
 - Manual run via `workflow_dispatch`.
 - On changes:
 	- posts a comment to a rolling change issue
-	- updates monitor artifacts
+	- updates monitor artifacts and syncs `public/data/tarp.csv`
 	- commits generated files
+	- triggers GitHub Pages redeployment via [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml)
 - On failure:
 	- opens/updates a failure issue with diagnostics
 
@@ -87,6 +88,7 @@ Workflow: [.github/workflows/data-monitor.yml](.github/workflows/data-monitor.ym
 
 All generated monitor outputs are tracked in git:
 
+- [public/data/tarp.csv](public/data/tarp.csv)
 - [data-monitor/master/tarp_master.csv](data-monitor/master/tarp_master.csv)
 - [data-monitor/metadata.json](data-monitor/metadata.json)
 - [data-monitor/change-history.json](data-monitor/change-history.json)

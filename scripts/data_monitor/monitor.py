@@ -59,6 +59,7 @@ class MonitorResult:
     removed_rows: list[dict[str, str]]
     changed_rows: list[dict[str, Any]]
     snapshot_path: str | None
+    app_data_updated: bool = False
     error: str | None = None
 
 
@@ -68,6 +69,7 @@ def utc_now_iso() -> str:
 
 def ensure_dirs() -> None:
     for path in [
+        BASELINE_CSV.parent,
         MASTER_CSV.parent,
         SNAPSHOT_DIR,
         METADATA_JSON.parent,
@@ -430,6 +432,7 @@ def generate_run_result_payload(result: MonitorResult, diff_path: Path) -> dict[
         "removed_count": len(result.removed_rows),
         "changed_count": len(result.changed_rows),
         "snapshot_path": result.snapshot_path,
+        "app_data_updated": result.app_data_updated,
         "diff_report_path": str(diff_path).replace("\\", "/"),
         "error": result.error,
     }
@@ -463,14 +466,20 @@ def monitor() -> MonitorResult:
 
     snapshot_path: str | None = None
     changed_at: str | None = None
+    app_data_updated = False
 
     if changed:
         write_csv_rows(MASTER_CSV, new_rows)
+        write_csv_rows(BASELINE_CSV, new_rows)
         ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
         snapshot_file = SNAPSHOT_DIR / f"tarp-{ts}.csv"
         write_csv_rows(snapshot_file, new_rows)
         snapshot_path = str(snapshot_file).replace("\\", "/")
         changed_at = checked_at
+        app_data_updated = True
+    elif not BASELINE_CSV.exists() or BASELINE_CSV.read_bytes() != MASTER_CSV.read_bytes():
+        write_csv_rows(BASELINE_CSV, new_rows)
+        app_data_updated = True
 
     return MonitorResult(
         changed=changed,
@@ -483,6 +492,7 @@ def monitor() -> MonitorResult:
         removed_rows=removed_rows,
         changed_rows=changed_rows,
         snapshot_path=snapshot_path,
+        app_data_updated=app_data_updated,
     )
 
 
@@ -541,6 +551,7 @@ def write_failure(error_message: str) -> None:
         "status": "failure",
         "checked_at": checked_at,
         "changed": False,
+        "app_data_updated": False,
         "source_url": SOURCE_URL,
         "error": error_message,
         "diff_report_path": str(LATEST_DIFF_MD).replace("\\", "/"),
@@ -568,6 +579,7 @@ def main() -> int:
         print(f"added_count={len(result.added_rows)}")
         print(f"removed_count={len(result.removed_rows)}")
         print(f"changed_count={len(result.changed_rows)}")
+        print(f"app_data_updated={str(result.app_data_updated).lower()}")
         return 0
     except Exception as exc:  # noqa: BLE001
         write_failure(str(exc))
