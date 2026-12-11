@@ -1,13 +1,29 @@
 import { useMemo, useState } from "react";
 import type { CatchRecord } from "../types/CatchRecord";
 import { getSpeciesSummary } from "../lib/analysis/analysis";
+import type { YearRangeFilter } from "../lib/analysis/trends";
+import YearRangeBar from "../components/filters/YearRangeBar";
 import RankedTable from "../components/tables/RankedTable";
 import FishTable from "../components/tables/FishTable";
 import BarChartCard from "../components/charts/BarChartCard";
 
-type Props = { records: CatchRecord[]; species: string[] };
+type Props = {
+  records: CatchRecord[];
+  totalRecordCount: number;
+  availableYears: number[];
+  yearRange: YearRangeFilter;
+  onYearRangeChange: (next: YearRangeFilter) => void;
+  species: string[];
+};
 
-export default function SpeciesExplorer({ records, species }: Props) {
+export default function SpeciesExplorer({
+  records,
+  totalRecordCount,
+  availableYears,
+  yearRange,
+  onYearRangeChange,
+  species
+}: Props) {
   const [selectedSpecies, setSelectedSpecies] = useState("Smallmouth Bass");
   const activeSpecies = species.includes(selectedSpecies) ? selectedSpecies : species[0] ?? selectedSpecies;
   const summary = useMemo(() => getSpeciesSummary(records, activeSpecies), [records, activeSpecies]);
@@ -18,6 +34,14 @@ export default function SpeciesExplorer({ records, species }: Props) {
         <h2>Species Explorer</h2>
         <p>Find the best trophy waters, counties, months, and biggest entries for one species.</p>
       </div>
+
+      <YearRangeBar
+        years={availableYears}
+        range={yearRange}
+        onChange={onYearRangeChange}
+        filteredCount={records.length}
+        totalCount={totalRecordCount}
+      />
 
       <div className="controls">
         <label>Species</label>

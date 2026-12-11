@@ -1,13 +1,29 @@
 import { useMemo, useState } from "react";
 import type { CatchRecord } from "../types/CatchRecord";
 import { getWaterbodySummary } from "../lib/analysis/analysis";
+import type { YearRangeFilter } from "../lib/analysis/trends";
+import YearRangeBar from "../components/filters/YearRangeBar";
 import RankedTable from "../components/tables/RankedTable";
 import WaterbodyEntriesTable from "../components/tables/WaterbodyEntriesTable";
 import BarChartCard from "../components/charts/BarChartCard";
 
-type Props = { records: CatchRecord[]; waterbodies: string[] };
+type Props = {
+  records: CatchRecord[];
+  totalRecordCount: number;
+  availableYears: number[];
+  yearRange: YearRangeFilter;
+  onYearRangeChange: (next: YearRangeFilter) => void;
+  waterbodies: string[];
+};
 
-export default function WaterbodyExplorer({ records, waterbodies }: Props) {
+export default function WaterbodyExplorer({
+  records,
+  totalRecordCount,
+  availableYears,
+  yearRange,
+  onYearRangeChange,
+  waterbodies
+}: Props) {
   const [selectedWaterbody, setSelectedWaterbody] = useState("Dale Hollow Lake");
   const activeWaterbody = waterbodies.includes(selectedWaterbody) ? selectedWaterbody : waterbodies[0] ?? selectedWaterbody;
   const summary = useMemo(() => getWaterbodySummary(records, activeWaterbody), [records, activeWaterbody]);
@@ -22,6 +38,14 @@ export default function WaterbodyExplorer({ records, waterbodies }: Props) {
         <h2>Waterbody Explorer</h2>
         <p>See which trophy species and months stand out on a lake, river, or reservoir.</p>
       </div>
+
+      <YearRangeBar
+        years={availableYears}
+        range={yearRange}
+        onChange={onYearRangeChange}
+        filteredCount={records.length}
+        totalCount={totalRecordCount}
+      />
 
       <div className="controls">
         <label>Waterbody</label>

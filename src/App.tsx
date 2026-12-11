@@ -3,7 +3,9 @@ import { Fish } from "lucide-react";
 import type { CatchRecord } from "./types/CatchRecord";
 import { loadTarpCsv } from "./lib/importers/loadTarpCsv";
 import { getAnglerList, getSpeciesList, getWaterbodyList } from "./lib/analysis/analysis";
+import { filterRecordsByYearRange, getAvailableYears, type YearRangeFilter } from "./lib/analysis/trends";
 import Dashboard from "./pages/Dashboard";
+import Trends from "./pages/Trends";
 import SpeciesExplorer from "./pages/SpeciesExplorer";
 import WaterbodyExplorer from "./pages/WaterbodyExplorer";
 import TrophyPlanner from "./pages/TrophyPlanner";
@@ -11,10 +13,11 @@ import EarlyTargets from "./pages/EarlyTargets";
 import AnglerExplorer from "./pages/AnglerExplorer";
 import FishGallery from "./pages/FishGallery";
 
-type Page = "dashboard" | "species" | "waterbody" | "planner" | "earlyTargets" | "anglers" | "fishGallery";
+type Page = "dashboard" | "trends" | "species" | "waterbody" | "planner" | "earlyTargets" | "anglers" | "fishGallery";
 
 const navItems: { key: Page; label: string }[] = [
   { key: "dashboard", label: "Dashboard" },
+  { key: "trends", label: "Trends" },
   { key: "species", label: "Species Explorer" },
   { key: "waterbody", label: "Waterbody Explorer" },
   { key: "planner", label: "Trophy Planner" },
@@ -29,6 +32,7 @@ export default function App() {
   const [warnings, setWarnings] = useState<string[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [yearRange, setYearRange] = useState<YearRangeFilter>({ startYear: null, endYear: null });
 
   useEffect(() => {
     loadTarpCsv()
@@ -44,6 +48,8 @@ export default function App() {
   const species = useMemo(() => getSpeciesList(records), [records]);
   const waterbodies = useMemo(() => getWaterbodyList(records), [records]);
   const anglers = useMemo(() => getAnglerList(records), [records]);
+  const availableYears = useMemo(() => getAvailableYears(records), [records]);
+  const filteredRecords = useMemo(() => filterRecordsByYearRange(records, yearRange), [records, yearRange]);
 
   return (
     <div className="app-shell">
@@ -85,9 +91,38 @@ export default function App() {
         )}
         {warnings.map((warning) => <div className="warning" key={warning}>{warning}</div>)}
 
-        {page === "dashboard" && <Dashboard records={records} onOpenEarlyTargets={() => setPage("earlyTargets")} />}
-        {page === "species" && <SpeciesExplorer records={records} species={species} />}
-        {page === "waterbody" && <WaterbodyExplorer records={records} waterbodies={waterbodies} />}
+        {page === "dashboard" && (
+          <Dashboard
+            records={filteredRecords}
+            totalRecordCount={records.length}
+            availableYears={availableYears}
+            yearRange={yearRange}
+            onYearRangeChange={setYearRange}
+            onOpenEarlyTargets={() => setPage("earlyTargets")}
+            onOpenTrends={() => setPage("trends")}
+          />
+        )}
+        {page === "trends" && <Trends records={records} species={species} waterbodies={waterbodies} />}
+        {page === "species" && (
+          <SpeciesExplorer
+            records={filteredRecords}
+            totalRecordCount={records.length}
+            availableYears={availableYears}
+            yearRange={yearRange}
+            onYearRangeChange={setYearRange}
+            species={species}
+          />
+        )}
+        {page === "waterbody" && (
+          <WaterbodyExplorer
+            records={filteredRecords}
+            totalRecordCount={records.length}
+            availableYears={availableYears}
+            yearRange={yearRange}
+            onYearRangeChange={setYearRange}
+            waterbodies={waterbodies}
+          />
+        )}
         {page === "planner" && <TrophyPlanner records={records} species={species} />}
         {page === "earlyTargets" && <EarlyTargets records={records} />}
         {page === "anglers" && <AnglerExplorer records={records} anglers={anglers} waterbodies={waterbodies} />}

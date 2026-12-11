@@ -1,15 +1,30 @@
 import type { CatchRecord } from "../types/CatchRecord";
 import { getDashboardSummary } from "../lib/analysis/analysis";
 import { buildEarlyTargetRankings } from "../lib/analysis/attainability";
+import type { YearRangeFilter } from "../lib/analysis/trends";
+import YearRangeBar from "../components/filters/YearRangeBar";
 import RankedTable from "../components/tables/RankedTable";
 import BarChartCard from "../components/charts/BarChartCard";
 
 type Props = {
   records: CatchRecord[];
+  totalRecordCount: number;
+  availableYears: number[];
+  yearRange: YearRangeFilter;
+  onYearRangeChange: (next: YearRangeFilter) => void;
   onOpenEarlyTargets: () => void;
+  onOpenTrends: () => void;
 };
 
-export default function Dashboard({ records, onOpenEarlyTargets }: Props) {
+export default function Dashboard({
+  records,
+  totalRecordCount,
+  availableYears,
+  yearRange,
+  onYearRangeChange,
+  onOpenEarlyTargets,
+  onOpenTrends
+}: Props) {
   const summary = getDashboardSummary(records);
   const earlyTargets = buildEarlyTargetRankings(records).slice(0, 5).map((row) => ({
     name: row.species,
@@ -22,6 +37,14 @@ export default function Dashboard({ records, onOpenEarlyTargets }: Props) {
         <h2>Dashboard</h2>
         <p>High-level trophy trends from your TARP dataset.</p>
       </div>
+
+      <YearRangeBar
+        years={availableYears}
+        range={yearRange}
+        onChange={onYearRangeChange}
+        filteredCount={records.length}
+        totalCount={totalRecordCount}
+      />
 
       <div className="grid cols-4">
         <div className="card"><div className="metric">{summary.totalRecords}</div><div className="label">Total records</div></div>
@@ -51,8 +74,9 @@ export default function Dashboard({ records, onOpenEarlyTargets }: Props) {
           High TARP count does not guarantee easy fishing. It may reflect popularity and angler effort.
         </p>
         <RankedTable rows={earlyTargets} nameLabel="Species" countLabel="Attainability" />
-        <div style={{ marginTop: 12 }}>
+        <div className="controls" style={{ marginTop: 12, marginBottom: 0 }}>
           <button type="button" onClick={onOpenEarlyTargets}>Open Early Targets</button>
+          <button type="button" onClick={onOpenTrends}>Open Year-over-Year Trends</button>
         </div>
       </div>
     </section>

@@ -333,6 +333,118 @@ select, input[type="file"] {
   height: 100%;
 }
 
+/* ── Year Range Filter & Trends ────────────────────────────── */
+.year-range-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+}
+
+.year-range-presets,
+.year-range-custom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.year-range-bar button {
+  padding: 7px 12px;
+  border: 1px solid #cfc8b9;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.year-range-bar button:hover,
+.year-range-bar button.btn-active {
+  background: #2e4937;
+  color: #fff;
+  border-color: #2e4937;
+}
+
+.year-range-summary {
+  margin-left: 4px;
+}
+
+.trend-input {
+  padding: 10px 12px;
+  border: 1px solid #cfc8b9;
+  border-radius: 10px;
+  background: #fff;
+  min-width: 200px;
+}
+
+.trend-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.trend-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trend-pill-up {
+  background: #e3f2e6;
+  color: #1d5c2e;
+}
+
+.trend-pill-down {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.trend-pill-flat {
+  background: #efede6;
+  color: #516157;
+}
+
+.trend-pill-new {
+  background: #e6effa;
+  color: #1e4e8c;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover > td {
+  background: #f2f7f1;
+}
+
+.mover-row-meta {
+  font-size: 12px;
+  color: #5f6d64;
+  margin-top: 2px;
+}
+
+.table-scroll {
+  max-height: 480px;
+  overflow: auto;
+}
+
+@media (max-width: 850px) {
+  .year-range-bar {
+    align-items: flex-start;
+  }
+  .trend-input {
+    width: 100%;
+  }
+}
+
 @media (max-width: 850px) {
   .app-shell { grid-template-columns: 1fr; }
   .sidebar { position: static; }
